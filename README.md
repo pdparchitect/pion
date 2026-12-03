@@ -3,8 +3,8 @@
 <div align="center">
 
 **AI-assisted cyber defence.**<br>
-A team of AI agents monitors your environment, investigates incidents and recommends responses,<br>
-using the security tools you already have. You decide what changes.
+Catch threats, trace what happened and contain the damage with a team of AI agents,<br>
+connected to your security stack. Investigations run on their own; containment waits for your approval.
 
 <a href="https://github.com/pdparchitect/noodle/releases/download/pion-latest/Pion-arm64.dmg"><img alt="Download Pion for Mac" src="https://img.shields.io/badge/Download%20for%20Mac-1f2328?style=for-the-badge&logo=apple&logoColor=white" height="44"></a>
 
@@ -19,17 +19,19 @@ using the security tools you already have. You decide what changes.
 Open an Investigation and a team of agents works it with you: one leads, the others
 trace sign-ins, read endpoint telemetry, check reputation and pull the logs. They record
 what they find as they go, with the evidence behind it, and bring you what needs a
-decision. **Agents never change a system themselves:** they recommend, and you act.
+decision. When a response needs to cut off access, isolate a device or block an attacker,
+**review and approve the action in Pion** and the agent carries it out.
 
 Each agent runs on the [harness](https://github.com/pdparchitect/noodle/blob/main/docs/harness-setup.md)
-you choose, with your own account: **Codex**, **Claude Code**, **Apple Intelligence** on
-device, or any other harness Noodle supports.
+you choose, with your own account: **Codex**, **Claude Code**, **GitHub Copilot**,
+**Devin** and more. **Apple Intelligence** and **local models** can run on your Mac.
+Mix harnesses across the team and choose a model for each agent.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img width="100%" alt="The PHP2Shell Investigation, contained: tasks waiting on you sit at the top of the sidebar, beside the case record." src=".github/readme/tasks.png"><br>
-      <b>Waiting on you.</b> What needs your decision sits at the top of the sidebar.
+      <img width="100%" alt="Two Cloudflare calls waiting for approval in Pion, beside the investigation that requested them." src=".github/readme/approvals.png"><br>
+      <b>Approve the response.</b> Review what an agent wants to do and why before it runs.
     </td>
     <td width="50%" valign="top">
       <img width="100%" alt="The Detection group: the triage agent sums up the night's alerts and another offers a tuned detection rule." src=".github/readme/groups.png"><br>
@@ -52,12 +54,13 @@ device, or any other harness Noodle supports.
 
 | App | What it does | Download |
 | --- | --- | --- |
-| **Pion** | AI-assisted cyber defence. | [![macOS 26 DMG](https://img.shields.io/badge/macOS_26-DMG-0A84FF?logo=apple&logoColor=white)](https://github.com/pdparchitect/noodle/releases/download/pion-latest/Pion-arm64.dmg) [![macOS 26 ZIP](https://img.shields.io/badge/macOS_26-ZIP-0A84FF?logo=apple&logoColor=white)](https://github.com/pdparchitect/noodle/releases/download/pion-latest/Pion-arm64.zip) |
+| **Pion** | AI-assisted cyber defence. | [![macOS 26 DMG](https://img.shields.io/badge/macOS_26-DMG-0A84FF?logo=apple&logoColor=white)](https://github.com/pdparchitect/noodle/releases/download/pion-latest/Pion-arm64.dmg) [![macOS 26 arm64](https://img.shields.io/badge/macOS_26-arm64-0A84FF?logo=apple&logoColor=white)](https://github.com/pdparchitect/noodle/releases/download/pion-latest/Pion-arm64.zip) |
 
 Pion needs a Mac with Apple silicon and macOS 26 or later. Open the DMG and drag Pion to
 **Applications**. Pion keeps itself up to date. To remove it, drag it from Applications to the Bin.
 
-Pion is incubating: it works, and it changes quickly. Expect new features in most
+Pion is incubating: development lives in [Noodle](https://github.com/pdparchitect/noodle/tree/main/Incubator/Pion), while this repository
+keeps its overview and screenshots. It works, and it changes quickly. Expect new features in most
 releases, and the odd rough edge.
 
 ## Get started
@@ -69,6 +72,11 @@ releases, and the odd rough edge.
 3. Choose **File → New Investigation** (⌘N), say what happened, and pick the team. Or just tell
    an agent what you have seen: when it finds something worth a record, it opens the
    Investigation itself and leads it.
+4. Review requests waiting on you in the sidebar. Approve a containment action to let the
+   agent carry it out, or decline it.
+
+For help connecting your stack, open **Help → Setup Guide**. **Help → User Guide** covers
+the day-to-day work.
 
 <details>
 <summary><b>Investigations, groups and agents</b></summary>
@@ -79,7 +87,9 @@ tools, with a red dot on any that needs you to sign in.
 
 An Investigation is a conversation with its team, with an objective, a status, a severity
 and a case record. One agent leads it; you own it. It starts unassessed until the lead sets
-its severity from the evidence. The toolbar sets its status and edits its title, objective
+its severity from the evidence. The lead can bring in agents it already works with in
+another group or Investigation, and take out those whose part is done; the Audit Log says
+who it added or removed. The toolbar sets its status and edits its title, objective
 and team. **Investigation → Close Investigation…** closes it as a false positive, resolved
 or handed off, with a note; its agents can still read it, but no longer post or record in it.
 
@@ -98,38 +108,47 @@ files, and the microphone (⌘⇧D) turns what you say into text to read over be
   query that produced it, and the entities involved.
 - **An Audit Log** of every change to the case, only ever added to.
 - **Groups** of agents for the work between incidents.
-- **Tasks** waiting on you, at the top of the sidebar.
-- **Read-only lookups**: agents investigate; changes to a system are yours to make.
-- **Your own AI**: Codex, Claude Code, Apple Intelligence and more, on your accounts.
-- **Restricted by default**: each agent works in a sandbox of its own on your Mac.
+- **Tasks** waiting on you in the sidebar, with search and follow-up in **Window → Tasks**.
+- **Computers for your agents**: create computers from the sidebar and assign them in an
+  agent’s **Computers** tab, so it can bring evidence files into its workspace.
+- **Woken by alerts** from your identity, endpoint, cloud and code services: assigned agents
+  read new security events and decide what needs investigating, without waiting for a prompt.
+- **Security audits** of accounts, roles, credentials and exposed resources, alongside
+  incident response and threat intelligence lookups.
+- **Approvals**: agents investigate freely; a change that cuts off access or deletes something
+  waits for you, at the top of the sidebar and in a notification, and runs only once you approve it.
+- **Your own AI**: mix hosted harnesses on your accounts with Apple Intelligence and local models.
 - **Native and fast**: voice input, attachments, annotations, Quick Look, notifications.
 
 ## Tools
 
-Connect your stack in **Settings → Tools**. Each service's form has **Setup Steps**: where in
-the service's console to make its key or account, and the least access to give it. Pion's
-own lookups only read. Add two accounts of the same service side by side, and assign each
-to the agents that should use it.
+Connect your stack in **Settings → Tools**. Detection connections read your environment;
+separate containment connections let agents respond after approval. Assign each connection
+to the agents that need it, and add multiple accounts of the same service side by side.
+
+Each service’s **Setup Steps** explain how to connect it and the least access to give it.
+Many built-in tools can also check their access and tell you what is missing.
 
 | | |
 | --- | --- |
-| **Reputation and intel** | VirusTotal, Shodan, Censys, GreyNoise, CrowdSec CTI, AbuseIPDB, AlienVault OTX, urlscan.io, Have I Been Pwned |
-| **Attack surface** | crt.sh, NVD, Tenable |
-| **Identity** | Okta, Microsoft Entra ID, Google Workspace |
-| **Endpoint and email** | CrowdStrike Falcon, Microsoft Defender XDR, SentinelOne, Proofpoint TAP |
+| **Reputation and intel** | VirusTotal, Shodan, Censys, GreyNoise, CrowdSec CTI, AbuseIPDB, AlienVault OTX, urlscan.io, Hunt.io Detection, Hunt.io, Have I Been Pwned, Cloudflare Radar |
+| **Attack surface** | crt.sh, DNS, NVD, cve.now, Tenable |
+| **Identity** | Okta Detection, Okta Containment, Microsoft Entra ID Detection, Microsoft Entra ID Containment, Google Workspace Detection, Google Workspace Containment, Duo Detection, Duo Containment |
+| **Endpoint and email** | CrowdStrike Falcon Detection, CrowdStrike Falcon Containment, Microsoft Defender XDR Detection, Microsoft Defender XDR Containment, SentinelOne Detection, SentinelOne Containment, Proofpoint TAP |
 | **Logs and monitoring** | Splunk, Elastic, Microsoft Sentinel, Sumo Logic, Grafana, Sentry |
-| **Cloud and code** | AWS Security, Google Cloud, Cloudflare Security, Wiz, GitHub |
+| **Cloud and code** | AWS Detection, AWS Containment, Google Cloud Detection, Google Cloud Containment, Microsoft Azure Detection, Microsoft Azure Containment, Cloudflare Detection, Cloudflare Containment, Vercel Detection, Vercel Containment, Vercel, Wiz, GitHub Detection, GitHub Containment |
 
-Any MCP server works too. AWS Security signs in through your organisation's IAM Identity
-Center and covers every account you are assigned; Google Cloud and Google Workspace sign
-in with your Google account.
+You can also connect any MCP server. For services with separate detection and containment
+connections, set each up with its own account or credentials and the access its Setup Steps
+ask for. The [service guides](https://github.com/pdparchitect/noodle/tree/main/Incubator/Pion/docs/tools) explain account setup, permissions, plan requirements
+and caveats; the **Setup Guide** in the Help menu brings them together.
 
 ## License
 
 Source available under the [PolyForm Noncommercial License 1.0.0](https://github.com/pdparchitect/noodle/blob/main/Incubator/Pion/LICENSE.md): free to
 read, use and change for noncommercial purposes. This is not an open-source license.
-Pion is built on [Noodle](https://github.com/pdparchitect/noodle), which is open source
-under Apache 2.0.
+Pion is built on [Noodle](https://github.com/pdparchitect/noodle), which is source available
+under the Functional Source License.
 
 ## Project
 
