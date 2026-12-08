@@ -52,6 +52,16 @@ Mix harnesses across the team and choose a model for each agent.
       <b>Ready in minutes.</b> Sign in once and Pion sets up a starter team.
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img width="100%" alt="The Tasks window: every agent's open tasks across Investigations, with the WAF rule waiting on you selected beside its recent messages." src=".github/readme/tasks-window.png"><br>
+      <b>Tasks.</b> What every agent is doing and what waits on you, in one window.
+    </td>
+    <td width="50%" valign="top">
+      <img width="100%" alt="The Assets window: hosts, accounts and services from open Investigations, ranked by severity, with the web server's finding and evidence." src=".github/readme/assets.png"><br>
+      <b>Assets.</b> Every host, account and service your Investigations touched, and how much is at risk.
+    </td>
+  </tr>
 </table>
 
 ## Get Pion
